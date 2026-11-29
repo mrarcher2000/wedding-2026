@@ -1,0 +1,345 @@
+/* Gallery page — builds on styles.css (colors, fonts, buttons, sections). */
+
+.gallery-hero-content {
+  padding: 3rem 1.5rem 3.5rem;
+}
+
+.gallery-hero .hero-subtitle {
+  margin-bottom: 0;
+}
+
+/* The main site's nav collapses into a hamburger on phones; the gallery
+   only has one link, so keep it visible at every width. */
+.gallery-nav-links {
+  display: flex !important;
+  flex-basis: auto !important;
+}
+
+.gallery-page.no-scroll {
+  overflow: hidden;
+}
+
+.gallery-lock-form .section-title {
+  margin-bottom: 0.25rem;
+}
+
+.form-row input[type="password"] {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* ---------- Upload ---------- */
+
+.gallery-upload-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.gallery-upload {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--color-accent);
+  border-radius: 12px;
+  background: var(--color-bg);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+  background: #eef8f1;
+  border-color: var(--color-accent-dark);
+}
+
+.dropzone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.dropzone-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-accent-dark);
+}
+
+.upload-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.upload-meta .form-row {
+  flex: 1 1 240px;
+  margin-bottom: 0;
+}
+
+.upload-queue {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.upload-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.upload-row:last-child {
+  border-bottom: none;
+}
+
+.upload-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-row progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+  accent-color: var(--color-accent-dark);
+}
+
+.upload-row.is-error .upload-state {
+  color: #a33b3b;
+}
+
+.upload-row.is-error progress {
+  display: none;
+}
+
+.upload-row.is-done .upload-state {
+  color: var(--color-accent-dark);
+}
+
+/* ---------- Grid ---------- */
+
+.gallery-toolbar {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.gallery-filters {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.filter-btn {
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent-dark);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-white);
+}
+
+.gallery-count {
+  margin: 0.75rem 0 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+.gallery-tile {
+  margin: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-tile-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: var(--color-bg);
+  cursor: zoom-in;
+}
+
+.gallery-tile-open img,
+.gallery-tile-open video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(47, 59, 44, 0.6);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  padding-left: 3px;
+}
+
+.gallery-tile figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.gallery-tile figcaption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink-soft);
+}
+
+.tile-download {
+  flex-shrink: 0;
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tile-download:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 26, 19, 0.94);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-stage {
+  grid-column: 2;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 0 1rem;
+}
+
+.lightbox-stage img,
+.lightbox-stage video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  cursor: pointer;
+  font-size: 2.5rem;
+  line-height: 1;
+  padding: 1rem;
+  opacity: 0.8;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  opacity: 1;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.5rem;
+  z-index: 1;
+}
+
+.lightbox-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.5rem 1.5rem;
+  color: #e9efe6;
+  font-size: 0.9rem;
+}
+
+.lightbox-bar .btn {
+  padding: 0.6rem 1.6rem;
+}
+
+@media (max-width: 640px) {
+  .lightbox-nav {
+    padding: 0.5rem;
+    font-size: 2rem;
+  }
+}
+
+.footer a {
+  text-decoration: none;
+}

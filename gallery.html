@@ -1,0 +1,121 @@
+<!-- Photo & video gallery — a separate page from the main site.
+     Guests can upload, browse, and download photos/videos stored in
+     Cloudflare R2. See server.js (/api/gallery/*) and README.md. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery — Austin &amp; Archer</title>
+  <meta name="description" content="Share and download photos and videos from Austin &amp; Archer's wedding.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://austinandarcher.xyz/gallery.html">
+  <meta property="og:title" content="Austin &amp; Archer — Photo Gallery">
+  <meta property="og:description" content="Share your photos and videos from the big day.">
+  <meta property="og:image" content="https://austinandarcher.xyz/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://austinandarcher.xyz/assets/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body class="gallery-page">
+
+  <header class="hero gallery-hero">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand">A &amp; A</a>
+      <div class="nav-links gallery-nav-links">
+        <a href="index.html">&larr; Back to the wedding site</a>
+      </div>
+    </nav>
+
+    <div class="hero-content gallery-hero-content">
+      <p class="hero-eyebrow">June 8, 2027 &bull; Antigua Gardens</p>
+      <h1 class="hero-title">Photo Gallery</h1>
+      <p class="hero-subtitle">Share the moments you captured with us</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Shown only when the server has GALLERY_PASSWORD set. -->
+    <section class="section gallery-lock" id="gallery-lock" hidden>
+      <form class="rsvp-form gallery-lock-form" id="gallery-lock-form">
+        <h2 class="section-title">Enter the gallery</h2>
+        <p class="section-subtitle">Use the password from your invitation.</p>
+        <div class="form-row">
+          <label for="gallery-password">Password</label>
+          <input type="password" id="gallery-password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Open gallery</button>
+        <p class="form-status" id="gallery-lock-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div id="gallery-app" hidden>
+
+      <section class="section gallery-upload-section">
+        <form class="gallery-upload" id="upload-form">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input type="file" id="file-input" accept="image/*,video/*" multiple>
+            <span class="dropzone-title">Drop photos &amp; videos here</span>
+            <span class="muted">or tap to choose from your device</span>
+          </label>
+
+          <div class="upload-meta">
+            <div class="form-row">
+              <label for="uploader-name">Your name (optional)</label>
+              <input type="text" id="uploader-name" maxlength="40" placeholder="So we know who to thank">
+            </div>
+            <button type="submit" class="btn btn-primary" id="upload-btn" disabled>Upload</button>
+          </div>
+
+          <ul class="upload-queue" id="upload-queue"></ul>
+          <p class="form-status" id="upload-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="section section-alt gallery-section">
+        <div class="gallery-toolbar">
+          <h2 class="section-title">Everyone's photos</h2>
+          <div class="gallery-filters" role="tablist" aria-label="Filter gallery">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="image">Photos</button>
+            <button type="button" class="filter-btn" data-filter="video">Videos</button>
+          </div>
+          <p class="muted gallery-count" id="gallery-count"></p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <p class="empty-state" id="gallery-empty" hidden>No photos yet — be the first to share one!</p>
+      </section>
+
+    </div>
+
+    <p class="empty-state" id="gallery-unavailable" hidden></p>
+
+  </main>
+
+  <!-- Full-screen viewer -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&lsaquo;</button>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&rsaquo;</button>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <a class="btn btn-primary" id="lightbox-download" href="#">Download</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Thank you for celebrating with us.</p>
+    <p class="muted"><a href="index.html">Austin &amp; Archer</a> &bull; June 8, 2027 &bull; Antigua Gardens</p>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
