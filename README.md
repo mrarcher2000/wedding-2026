@@ -11,6 +11,7 @@ backed by a small Node server with a MySQL database for RSVPs.
 | `styles.css` | All styling |
 | `script.js` | RSVP form submit logic (posts to our own server) |
 | `server.js` | Server: serves the site, saves RSVPs to MySQL, relays to Formspree, serves the live list |
+| `gallery.html` / `gallery.js` / `gallery.css` | Separate photo & video gallery page (upload, view, download) backed by Cloudflare R2 |
 | `rsvp-admin.html` | Hidden page for tracking RSVPs (not linked from the nav) |
 | `rsvp-admin.js` | Logic for the hidden admin page (live list + local test data) |
 | `.env.example` | Template for server config — copy to `.env` and fill in |
@@ -118,6 +119,49 @@ configured), the form falls back to saving into the browser's
 data" — shows those. It's per-browser and unrelated to the real MySQL
 list above; useful only for local development.
 
+### 6. Photo & video gallery (Cloudflare R2)
+
+`gallery.html` is its own page (linked from the main nav as **Photos**)
+where guests can upload, browse, and download photos and videos. Files
+are stored in a **private** R2 bucket; they never pass through
+`server.js`:
+
+1. The browser asks `POST /api/gallery/upload-url` for a presigned URL.
+   The server checks it's an image/video under `GALLERY_MAX_UPLOAD_MB`
+   and signs the exact type and size.
+2. The browser `PUT`s the file straight to R2 with that URL (with a
+   progress bar), so big videos don't tie up the server.
+3. `GET /api/gallery` lists the bucket and returns short-lived (6 hour)
+   view and download links for each item.
+
+Objects are stored as `gallery/<timestamp>-<id>/<uploader name>/<file>`,
+so the uploader's name shows up in the gallery without a database.
+
+**Setup**
+
+1. In the Cloudflare dashboard → **R2**, note your **Account ID** and
+   create a bucket (leave public access **off**).
+2. **R2 → Manage API tokens → Create API token** with *Object Read &
+   Write*, scoped to that bucket. Copy the Access Key ID and Secret.
+3. Fill in `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`,
+   `R2_BUCKET` (and optionally `GALLERY_PASSWORD`) in `.env`.
+4. **Add a CORS policy to the bucket** (bucket → Settings → CORS
+   Policy) — without this, browser uploads to R2 are blocked:
+
+   ```json
+   [
+     {
+       "AllowedOrigins": ["https://austinandarcher.xyz", "http://localhost:3000"],
+       "AllowedMethods": ["GET", "PUT"],
+       "AllowedHeaders": ["Content-Type"],
+       "MaxAgeSeconds": 3600
+     }
+   ]
+   ```
+
+To remove a photo, delete it from the bucket in the R2 dashboard — it
+disappears from the gallery on the next page load.
+
 ## Hosting
 
 This now needs somewhere that can run a persistent Node process *and*
@@ -131,6 +175,10 @@ free tier without add-ons) won't work. Options:
   pointed at either a MySQL instance on the same box or a managed one.
 
 ## Security notes
+
+- The gallery is open to anyone with the link unless you set
+  `GALLERY_PASSWORD` — consider setting one and printing it on a sign
+  or card at the reception.
 
 - `rsvp-admin.html` isn't linked anywhere and is excluded from search
   indexing via `robots.txt` — that's obscurity, not real protection by
